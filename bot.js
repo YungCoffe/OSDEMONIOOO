@@ -1,4 +1,11 @@
-require('dotenv').config();
+const fs = require('fs');
+if (fs.existsSync('.env')) {
+  for (const line of fs.readFileSync('.env', 'utf8').split('\n')) {
+    const m = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+}
+
 const express = require('express');
 const { Client, GatewayIntentBits, Partials, ChannelType, EmbedBuilder } = require('discord.js');
 
@@ -404,6 +411,11 @@ async function runCoffe(guild, msg, args) {
 
   stats.raids++;
   await canalOriginal.delete().catch(() => {});
+}
+
+if (!process.env.TOKEN) {
+  console.error('TOKEN ausente nas variáveis de ambiente');
+  process.exit(1);
 }
 
 client.login(process.env.TOKEN);
