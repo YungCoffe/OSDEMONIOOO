@@ -1,0 +1,24 @@
+name: Syntax check
+
+on:
+  pull_request:
+    paths:
+      - "Bot.js"
+      - ".github/workflows/syntax-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Node syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check Bot.js syntax
+        run: node --check Bot.js
