@@ -1,10 +1,10 @@
 {
-  "name": "raid-bot",
-  "version": "1.0.0",
-  "main": "Bot.js",
-  "scripts": { "start": "node Bot.js" },
-  "dependencies": {
-    "discord.js": "^14.16.3",
-    "dotenv": "^16.4.5"
-  }
+ "name": "raid-bot",
+ "version": "1.0.0",
+ "main": "Bot.js",
+ "scripts": { "start": "node Bot.js" },
+ "dependencies": {
+   "discord.js": "^14.16.3",
+   "dotenv": "^16.4.5"
+ }
 }
